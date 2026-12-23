@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adrian's Vinyl</title>
+<style>
+:root{--bg:#0e0d0c;--card:#191715;--ink:#f3ede4;--dim:#9b9388;--hot:#e8a23a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,system-ui,sans-serif;padding:0 clamp(16px,4vw,56px) 60px}
+header{padding:48px 0 20px}
+h1{font:700 clamp(36px,7vw,72px)/1 Georgia,serif;letter-spacing:-.02em}
+#count{color:var(--hot);margin-top:8px}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:10px;flex-wrap:wrap;padding:14px 0;background:var(--bg)}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid #302c28;border-radius:999px;padding:10px 16px}
+input{flex:1;min-width:200px}
+button{cursor:pointer}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:34px 26px;margin-top:20px}
+a{color:inherit;text-decoration:none}
+.art{position:relative;aspect-ratio:1}
+.disc{position:absolute;inset:3%;border-radius:50%;background:radial-gradient(circle,var(--hot) 0 15%,#000 16% 17%,transparent 18%),repeating-radial-gradient(circle,#050505 0 2px,#222 3px 4px);transition:transform .35s}
+.sleeve{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--card);border-radius:4px;box-shadow:0 10px 30px #000a}
+a:hover .disc,a:focus-visible .disc{transform:translateX(22%) rotate(120deg)}
+b{display:block;margin-top:10px}
+small{display:block;color:var(--dim)}
+footer{margin-top:60px;color:var(--dim);font-size:13px}
+@media(max-width:480px){#grid{grid-template-columns:repeat(2,1fr);gap:24px 16px}}
+</style>
+</head>
+<body>
+<header><h1>Adrian's Vinyl</h1><p id="count"></p></header>
+<nav>
+  <input id="q" type="search" placeholder="Search artist, album or label">
+  <select id="genre"><option value="">All genres</option></select>
+  <select id="sort">
+    <option value="added">Recently added</option>
+    <option value="artist">Artist A–Z</option>
+    <option value="title">Album A–Z</option>
+    <option value="year">Year</option>
+  </select>
+  <button id="random">Pick one for me</button>
+</nav>
+<main id="grid"></main>
+<footer>Data provided by <a href="https://www.discogs.com/user/AdrianCorn/collection">Discogs</a></footer>
+<script>
+const all = __DATA__;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+[...new Set(all.flatMap(r => r.genres))].sort().forEach(g => $("genre").add(new Option(g)));
+let shown = [];
+function card(r) {
+  const a = el("a"); a.href = "https://www.discogs.com/release/" + r.id; a.target = "_blank"; a.rel = "noopener";
+  const art = el("div", "art"), img = el("img", "sleeve");
+  img.loading = "lazy"; img.alt = ""; if (r.cover) img.src = r.cover;
+  art.append(el("div", "disc"), img);
+  a.append(art, el("b", "", r.title), el("small", "", r.artist), el("small", "", [r.year || "", r.label].filter(Boolean).join(" · ")));
+  return a;
+}
+function draw() {
+  const q = $("q").value.toLowerCase(), g = $("genre").value, s = $("sort").value;
+  shown = all.filter(r => (!g || r.genres.includes(g)) && (r.artist + " " + r.title + " " + r.label).toLowerCase().includes(q));
+  shown.sort((a, b) => s === "added" ? b.added.localeCompare(a.added) : s === "year" ? (a.year || 9999) - (b.year || 9999) : a[s].localeCompare(b[s]));
+  $("grid").replaceChildren(...shown.map(card));
+  $("count").textContent = shown.length + (shown.length === 1 ? " record" : " records");
+}
+["q", "genre", "sort"].forEach(id => $(id).addEventListener("input", draw));
+$("random").onclick = () => { if (shown.length) window.open("https://www.discogs.com/release/" + shown[Math.floor(Math.random() * shown.length)].id, "_blank"); };
+draw();
+</script>
+</body>
+</html>

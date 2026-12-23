@@ -24,6 +24,14 @@ a:hover .disc,a:focus-visible .disc{transform:translateX(22%) rotate(120deg)}
 b{display:block;margin-top:10px}
 small{display:block;color:var(--dim)}
 footer{margin-top:60px;color:var(--dim);font-size:13px}
+#grid.slide{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * clamp(16px,4vw,56px));padding:40px calc(50% - var(--w) / 2);scrollbar-width:none;--w:min(360px,62vw,46vh)}
+.slide a{flex:0 0 var(--w);scroll-snap-align:center;text-align:center;position:relative}
+.slide .art{transition:transform .25s}
+.slide b,.slide small{opacity:0;transition:opacity .25s}
+.slide a.on b,.slide a.on small{opacity:1}
+.slide a:not(.on):hover .disc{transform:none}
+#arrows{display:flex;justify-content:center;gap:12px}
+#arrows[hidden]{display:none}
 @media(max-width:480px){#grid{grid-template-columns:repeat(2,1fr);gap:24px 16px}}
 </style>
 </head>
@@ -39,8 +47,10 @@ footer{margin-top:60px;color:var(--dim);font-size:13px}
     <option value="year">Year</option>
   </select>
   <button id="random">Pick one for me</button>
+  <button id="view">Grid view</button>
 </nav>
-<main id="grid"></main>
+<main id="grid" class="slide"></main>
+<div id="arrows"><button id="prev" aria-label="Previous">&larr;</button><button id="next" aria-label="Next">&rarr;</button></div>
 <footer>Data provided by <a href="https://www.discogs.com/user/AdrianCorn/collection">Discogs</a></footer>
 <script>
 const all = __DATA__;
@@ -48,11 +58,13 @@ const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 [...new Set(all.flatMap(r => r.genres))].sort().forEach(g => $("genre").add(new Option(g)));
 let shown = [];
+const spotify = r => "https://open.spotify.com/search/" + encodeURIComponent((r.artist + " " + r.title).replace(/\//g, " ")) + "/albums";
 function card(r) {
-  const a = el("a"); a.href = "https://www.discogs.com/release/" + r.id; a.target = "_blank"; a.rel = "noopener";
+  const a = el("a"); a.href = spotify(r); a.target = "_blank"; a.rel = "noopener";
   const art = el("div", "art"), img = el("img", "sleeve");
   img.loading = "lazy"; img.alt = ""; if (r.cover) img.src = r.cover;
   art.append(el("div", "disc"), img);
+  a.onclick = e => { if (sliding() && !a.classList.contains("on")) { e.preventDefault(); go([...$("grid").children].indexOf(a)); } };
   a.append(art, el("b", "", r.title), el("small", "", r.artist), el("small", "", [r.year || "", r.label].filter(Boolean).join(" · ")));
   return a;
 }
@@ -62,9 +74,49 @@ function draw() {
   shown.sort((a, b) => s === "added" ? b.added.localeCompare(a.added) : s === "year" ? (a.year || 9999) - (b.year || 9999) : a[s].localeCompare(b[s]));
   $("grid").replaceChildren(...shown.map(card));
   $("count").textContent = shown.length + (shown.length === 1 ? " record" : " records");
+  $("grid").scrollLeft = 0;
+  flow();
 }
+const sliding = () => $("grid").classList.contains("slide");
+let current = 0;
+function go(i) {
+  const c = $("grid").children[Math.max(0, Math.min(i, shown.length - 1))];
+  if (c) $("grid").scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - $("grid").offsetLeft - $("grid").clientWidth / 2, behavior: "smooth" });
+}
+// Tilt and shrink each cover by how far it is from the middle
+function flow() {
+  const g = $("grid"), box = g.getBoundingClientRect(), mid = box.left + box.width / 2;
+  [...g.children].forEach((c, i) => {
+    const art = c.firstChild;
+    if (!sliding()) { art.style.transform = ""; c.style.zIndex = ""; c.classList.remove("on"); return; }
+    const r = c.getBoundingClientRect(), d = (r.left + r.width / 2 - mid) / r.width, k = Math.max(-1, Math.min(1, d));
+    art.style.transform = `perspective(900px) rotateY(${-45 * k}deg) scale(${1.08 - .28 * Math.abs(k)})`;
+    c.style.zIndex = Math.abs(d) < .5 ? 1 : "";
+    c.classList.toggle("on", Math.abs(d) < .5);
+    if (Math.abs(d) < .5) current = i;
+  });
+}
+$("grid").addEventListener("scroll", () => requestAnimationFrame(flow));
+addEventListener("resize", flow);
+$("prev").onclick = () => go(current - 1);
+$("next").onclick = () => go(current + 1);
+addEventListener("keydown", e => {
+  if (!sliding() || /INPUT|SELECT/.test(e.target.tagName)) return;
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(current + (e.key === "ArrowLeft" ? -1 : 1)); }
+});
+$("view").onclick = () => {
+  const on = $("grid").classList.toggle("slide");
+  $("view").textContent = on ? "Grid view" : "Slide view";
+  $("arrows").hidden = !on;
+  $("grid").scrollLeft = 0;
+  flow();
+};
 ["q", "genre", "sort"].forEach(id => $(id).addEventListener("input", draw));
-$("random").onclick = () => { if (shown.length) window.open("https://www.discogs.com/release/" + shown[Math.floor(Math.random() * shown.length)].id, "_blank"); };
+$("random").onclick = () => {
+  if (!shown.length) return;
+  const i = Math.floor(Math.random() * shown.length);
+  if (sliding()) go(i); else window.open(spotify(shown[i]), "_blank");
+};
 draw();
 </script>
 </body>

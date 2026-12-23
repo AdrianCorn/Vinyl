@@ -38,6 +38,7 @@ footer{margin-top:60px;color:var(--dim);font-size:13px}
 <body>
 <header><h1>Adrian's Vinyl</h1><p id="count"></p></header>
 <nav>
+  <button id="list">Want list</button>
   <input id="q" type="search" placeholder="Search artist, album or label">
   <select id="genre"><option value="">All genres</option></select>
   <select id="sort">
@@ -57,7 +58,7 @@ const all = __DATA__;
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
 [...new Set(all.flatMap(r => r.genres))].sort().forEach(g => $("genre").add(new Option(g)));
-let shown = [];
+let shown = [], wanted = false;
 const spotify = r => "https://open.spotify.com/search/" + encodeURIComponent((r.artist + " " + r.title).replace(/\//g, " ")) + "/albums";
 function card(r) {
   const a = el("a"); a.href = spotify(r); a.target = "_blank"; a.rel = "noopener";
@@ -70,10 +71,10 @@ function card(r) {
 }
 function draw() {
   const q = $("q").value.toLowerCase(), g = $("genre").value, s = $("sort").value;
-  shown = all.filter(r => (!g || r.genres.includes(g)) && (r.artist + " " + r.title + " " + r.label).toLowerCase().includes(q));
+  shown = all.filter(r => !!r.want === wanted && (!g || r.genres.includes(g)) && (r.artist + " " + r.title + " " + r.label).toLowerCase().includes(q));
   shown.sort((a, b) => s === "added" ? b.added.localeCompare(a.added) : s === "year" ? (a.year || 9999) - (b.year || 9999) : a[s].localeCompare(b[s]));
   $("grid").replaceChildren(...shown.map(card));
-  $("count").textContent = shown.length + (shown.length === 1 ? " record" : " records");
+  $("count").textContent = shown.length + (shown.length === 1 ? " record" : " records") + (wanted ? " on the want list" : "");
   $("grid").scrollLeft = 0;
   flow();
 }
@@ -104,6 +105,11 @@ addEventListener("keydown", e => {
   if (!sliding() || /INPUT|SELECT/.test(e.target.tagName)) return;
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(current + (e.key === "ArrowLeft" ? -1 : 1)); }
 });
+$("list").onclick = () => {
+  wanted = !wanted;
+  $("list").textContent = wanted ? "My collection" : "Want list";
+  draw();
+};
 $("view").onclick = () => {
   const on = $("grid").classList.toggle("slide");
   $("view").textContent = on ? "Grid view" : "Slide view";

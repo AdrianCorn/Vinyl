@@ -8,8 +8,8 @@ HERE = Path(__file__).parent
 def clean(name):  # Discogs adds "(2)" etc. to duplicate artist names
     return re.sub(r" \(\d+\)$", "", name)
 
-def fetch(token):
-    url = f"https://api.discogs.com/users/{USER}/collection/folders/0/releases?per_page=100"
+def fetch(token, path, key):
+    url = f"https://api.discogs.com/users/{USER}/{path}?per_page=100"
     items = []
     while url:
         req = urllib.request.Request(url, headers={
@@ -17,7 +17,7 @@ def fetch(token):
             "Authorization": f"Discogs token={token}"})
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.load(r)
-        items += data["releases"]
+        items += data[key]
         url = data["pagination"].get("urls", {}).get("next")
         time.sleep(1.1)  # stay under the rate limit
     return items
@@ -52,6 +52,9 @@ if __name__ == "__main__":
     token = os.environ.get("DISCOGS_TOKEN")
     if not token:
         sys.exit("DISCOGS_TOKEN is not set")
-    records = vinyl(fetch(token))
-    render(records)
-    print(f"Built site with {len(records)} records")
+    records = vinyl(fetch(token, "collection/folders/0/releases", "releases"))
+    wants = vinyl(fetch(token, "wants", "wants"))
+    for w in wants:
+        w["want"] = True
+    render(records + wants)
+    print(f"Built site with {len(records)} records and {len(wants)} wanted")

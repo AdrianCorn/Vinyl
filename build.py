@@ -47,6 +47,7 @@ def render(records):
     page = (HERE / "template.html").read_text(encoding="utf-8").replace("__DATA__", blob)
     (HERE / "site").mkdir(exist_ok=True)
     (HERE / "site" / "index.html").write_text(page, encoding="utf-8")
+    (HERE / "site" / "filament.html").write_bytes((HERE / "filament.html").read_bytes())
 
 if __name__ == "__main__":
     token = os.environ.get("DISCOGS_TOKEN")

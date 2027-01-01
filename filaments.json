@@ -1,0 +1,226 @@
+{
+ "f01": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=Creality+PETG+White",
+  "low": false,
+  "name": "White",
+  "type": "PETG"
+ },
+ "f02": {
+  "count": 3,
+  "link": "https://www.amazon.com/your-orders/search?search=Miailuy+PLA%2B+White",
+  "low": false,
+  "name": "White",
+  "type": "PLA"
+ },
+ "f03": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=ZIRO+Matte+Pastel+Blue",
+  "low": false,
+  "name": "Light blue",
+  "type": "PLA"
+ },
+ "f04": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=ANYCUBIC+PLA%2B+Neon+Pink",
+  "low": false,
+  "name": "Neon pink",
+  "type": "PLA"
+ },
+ "f05": {
+  "count": 3,
+  "link": "https://www.amazon.com/your-orders/search?search=ANYCUBIC+PLA+Bundle+Black",
+  "low": false,
+  "name": "Black",
+  "type": "PLA"
+ },
+ "f06": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=Geeetech+Tri-Color+Blue+Purple+Black",
+  "low": false,
+  "name": "Blue/purple/black",
+  "type": "PLA"
+ },
+ "f07": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=Geeetech+Silk+PLA+White",
+  "low": false,
+  "name": "Silk white",
+  "type": "PLA"
+ },
+ "f08": {
+  "count": 2,
+  "link": "https://www.amazon.com/your-orders/search?search=eSUN+PLA+Fire+Engine+Red",
+  "low": false,
+  "name": "Dark red",
+  "type": "PLA"
+ },
+ "f09": {
+  "colors": [
+   "#ff0000"
+  ],
+  "count": 1,
+  "left": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=Hotfine+PLA%2B+Red",
+  "low": false,
+  "name": "Bright red",
+  "type": "PLA"
+ },
+ "f10": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=eSUN+PLA+Blue",
+  "low": false,
+  "name": "Blue",
+  "type": "PLA"
+ },
+ "f11": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=Geeetech+Silk+Metallic+Silver",
+  "low": false,
+  "name": "Metallic grey",
+  "type": "PLA"
+ },
+ "f12": {
+  "count": 2,
+  "link": "https://www.amazon.com/your-orders/search?search=eSUN+PLA+Basic+Green",
+  "low": false,
+  "name": "Green",
+  "type": "PLA"
+ },
+ "f13": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=ANYCUBIC+PLA+Texture+Grey",
+  "low": false,
+  "name": "Matte grey",
+  "type": "PLA"
+ },
+ "f14": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=TECBEARS+PETG+Transparent",
+  "low": false,
+  "name": "Transparent",
+  "type": "PETG"
+ },
+ "f15": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=JAYO+TPU+White",
+  "low": false,
+  "name": "White",
+  "type": "TPU"
+ },
+ "f16": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=SUNLU+High+Speed+PLA+Orange",
+  "low": false,
+  "name": "Orange",
+  "type": "PLA"
+ },
+ "f17": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=IEMAI+Silk+Red+Bronze",
+  "low": false,
+  "name": "Bronze",
+  "type": "PLA"
+ },
+ "f1798757385918": {
+  "count": 0,
+  "link": "https://www.amazon.com/s?k=Voxelab+PLA+Filament+Purple+1kg",
+  "low": false,
+  "name": "Purple",
+  "type": "PLA"
+ },
+ "f18": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=ELEGOO+PLA+Matte+Teal",
+  "low": false,
+  "name": "Teal",
+  "type": "PLA"
+ },
+ "f19": {
+  "colors": [
+   "#775d08",
+   "#d4af37",
+   "#534004"
+  ],
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=GIANTARM+Silk+Gold",
+  "low": false,
+  "name": "Gold",
+  "type": "PLA"
+ },
+ "f20": {
+  "colors": [
+   "#eeeeee",
+   "#1a1a1a",
+   "#eeeeee"
+  ],
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=ERYONE+Marble+PLA",
+  "low": false,
+  "name": "Marble",
+  "type": "PLA"
+ },
+ "f21": {
+  "count": 2,
+  "link": "https://www.amazon.com/your-orders/search?search=FLASHFORGE+Luminous+Blue",
+  "low": false,
+  "name": "Glow in dark teal",
+  "type": "PLA"
+ },
+ "f22": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=ANYCUBIC+PETG+Orange",
+  "low": false,
+  "name": "Orange",
+  "type": "PETG"
+ },
+ "f23": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=Creality+PETG+Black",
+  "low": false,
+  "name": "Black",
+  "type": "PETG"
+ },
+ "f24": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=Geeetech+TPU+Clear+Blue",
+  "low": false,
+  "name": "Blue",
+  "type": "TPU"
+ },
+ "f25": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=eSUN+PLA+Yellow",
+  "low": false,
+  "name": "Yellow",
+  "type": "PLA"
+ },
+ "f26": {
+  "count": 1,
+  "link": "https://www.amazon.com/s?k=ANYCUBIC+Rapid+PETG+Red+1kg",
+  "low": false,
+  "name": "Red",
+  "type": "PETG"
+ },
+ "f27": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=3DHoJor+Matte+Peach+Pink",
+  "low": false,
+  "name": "Light pink",
+  "type": "PLA"
+ },
+ "f28": {
+  "count": 1,
+  "link": "https://www.amazon.com/your-orders/search?search=eSUN+PLA+Tan",
+  "low": false,
+  "name": "Tan",
+  "type": "PLA"
+ },
+ "f29": {
+  "count": 2,
+  "link": "https://www.amazon.com/your-orders/search?search=GIANTARM+Matte+Brown",
+  "low": false,
+  "name": "Brown",
+  "type": "PLA"
+ }
+}

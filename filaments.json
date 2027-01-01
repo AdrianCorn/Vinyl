@@ -7,11 +7,12 @@
   "type": "PETG"
  },
  "f02": {
-  "count": 5,
+  "count": 4,
   "link": "https://www.amazon.com/your-orders/search?search=Miailuy+PLA%2B+White",
   "low": false,
   "name": "White",
-  "type": "PLA"
+  "type": "PLA",
+  "left": 1
  },
  "f03": {
   "count": 1,

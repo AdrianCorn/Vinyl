@@ -95,11 +95,12 @@
   "type": "PLA"
  },
  "f14": {
-  "count": 2,
+  "count": 1,
   "link": "https://www.amazon.com/your-orders/search?search=TECBEARS+PETG+Transparent",
   "low": false,
   "name": "Transparent",
-  "type": "PETG"
+  "type": "PETG",
+  "left": 1
  },
  "f15": {
   "count": 1,

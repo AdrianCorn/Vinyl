@@ -219,10 +219,11 @@
   "type": "PLA"
  },
  "f29": {
-  "count": 2,
+  "count": 1,
   "link": "https://www.amazon.com/your-orders/search?search=GIANTARM+Matte+Brown",
   "low": false,
   "name": "Brown",
-  "type": "PLA"
+  "type": "PLA",
+  "left": 1
  }
 }
